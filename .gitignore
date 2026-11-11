@@ -1,0 +1,29 @@
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# DVC (données brutes versionnées hors Git)
+/data/raw/*.csv
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Logs & rapports générés
+logs/
+reports/*.html
+
+# Divers
+.DS_Store
+.env
+.idea/
+.vscode/

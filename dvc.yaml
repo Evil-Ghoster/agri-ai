@@ -1,0 +1,10 @@
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/raw/Crop_recommendation.csv
+      - src/train.py
+    outs:
+      - models/model.pkl
+      - models/metrics.json
+      - models/reference_data.csv

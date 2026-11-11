@@ -1,0 +1,5 @@
+outs:
+- md5: c0f95822260540515f01b23d5efd047a
+  size: 108606
+  hash: md5
+  path: Crop_recommendation.csv

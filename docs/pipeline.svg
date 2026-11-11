@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <style>text{font-family:Arial,sans-serif;fill:#173b2b} .box{fill:#e9f5df;stroke:#3b7d4a;stroke-width:2} .arrow{stroke:#3b7d4a;stroke-width:3;marker-end:url(#a)}</style>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b7d4a"/></marker></defs>
+  <text x="600" y="35" text-anchor="middle" font-size="26" font-weight="bold">Agri AI — pipeline MLOps</text>
+  <g font-size="18" text-anchor="middle">
+    <rect class="box" x="30" y="100" width="150" height="80" rx="12"/><text x="105" y="135">DVC</text><text x="105" y="160">Données</text>
+    <rect class="box" x="220" y="100" width="170" height="80" rx="12"/><text x="305" y="135">scikit-learn</text><text x="305" y="160">+ MLflow</text>
+    <rect class="box" x="430" y="100" width="150" height="80" rx="12"/><text x="505" y="145">model.pkl</text>
+    <rect class="box" x="620" y="100" width="170" height="80" rx="12"/><text x="705" y="135">FastAPI</text><text x="705" y="160">Swagger</text>
+    <rect class="box" x="830" y="100" width="150" height="80" rx="12"/><text x="905" y="135">Docker</text><text x="905" y="160">CI/CD</text>
+    <rect class="box" x="1020" y="100" width="150" height="80" rx="12"/><text x="1095" y="145">Hugging Face</text>
+  </g>
+  <path class="arrow" d="M180 140h40M390 140h40M580 140h40M790 140h40M980 140h40"/>
+  <rect class="box" x="450" y="280" width="300" height="75" rx="12"/><text x="600" y="325" text-anchor="middle" font-size="18">Evidently — Data Drift</text>
+  <path class="arrow" d="M1095 180v100H750"/><path class="arrow" d="M450 317H105V180"/>
+</svg>

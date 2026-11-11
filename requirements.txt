@@ -1,0 +1,22 @@
+# Données & ML
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0
+
+# Suivi d'expériences
+mlflow==3.17.1
+
+# Versioning des données
+dvc==3.67.1
+
+# API
+fastapi==0.146.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.1
+
+# Monitoring
+evidently==0.7.23
+
+# Tests
+pytest==9.1.1
+httpx==0.28.1
