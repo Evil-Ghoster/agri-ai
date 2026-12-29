@@ -68,6 +68,20 @@ def _reset_admin_rate_limiter() -> Iterator[None]:
     security.admin_failure_limiter.clear()
 
 
+@pytest.fixture
+def fake_dataset(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> Path:
+    """Faux dataset CSV isolé : les tests de /admin/train n'ont pas besoin
+    du vrai dataset (DVC), seulement d'un fichier existant."""
+    path = tmp_path / "dataset.csv"
+    path.write_text(
+        "N,P,K,temperature,humidity,ph,rainfall,label\n", encoding="utf-8"
+    )
+    monkeypatch.setattr(api_main, "DATA_PATH", path)
+    return path
+
+
 # ---------------------------------------------------------------------------
 # Sécurité : en-têtes, CORS, rate limiting, restrictions de chemin
 # ---------------------------------------------------------------------------
@@ -137,6 +151,7 @@ def test_admin_train_rate_limited_after_failures(
 
 def test_admin_train_success_resets_rate_limit(
     admin_key: str,
+    fake_dataset: Path,
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
@@ -359,6 +374,7 @@ def test_admin_train_api_key_checked_before_body(admin_key: str) -> None:
 
 def test_admin_train_without_body_uses_default_dataset(
     admin_key: str,
+    fake_dataset: Path,
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
@@ -396,7 +412,10 @@ def _isolated_model_path(tmp_path: Path) -> Path:
 
 
 def test_admin_train_success_reloads_model(
-    admin_key: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    admin_key: str,
+    fake_dataset: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     model_path = _isolated_model_path(tmp_path)
     monkeypatch.setattr(api_main, "MODEL_PATH", model_path)
@@ -432,7 +451,10 @@ def test_admin_train_success_reloads_model(
 
 
 def test_admin_train_failure_keeps_old_model(
-    admin_key: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    admin_key: str,
+    fake_dataset: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     model_path = _isolated_model_path(tmp_path)
     monkeypatch.setattr(api_main, "MODEL_PATH", model_path)
@@ -454,7 +476,10 @@ def test_admin_train_failure_keeps_old_model(
     assert not api_main._TRAINING_LOCK.locked()
 
 
-def test_admin_train_conflict_while_lock_held(admin_key: str) -> None:
+def test_admin_train_conflict_while_lock_held(
+    admin_key: str,
+    fake_dataset: Path,
+) -> None:
     assert api_main._TRAINING_LOCK.acquire(blocking=False)
     try:
         with TestClient(app) as client:
@@ -468,7 +493,10 @@ def test_admin_train_conflict_while_lock_held(admin_key: str) -> None:
 
 
 def test_admin_train_rejects_concurrent_training(
-    admin_key: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    admin_key: str,
+    fake_dataset: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     model_path = _isolated_model_path(tmp_path)
     monkeypatch.setattr(api_main, "MODEL_PATH", model_path)
