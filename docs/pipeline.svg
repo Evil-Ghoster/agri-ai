@@ -1,139 +1,203 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
   <defs>
-    <marker id="a-purple" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#a78bfa"/></marker>
-    <marker id="a-orange" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#fb923c"/></marker>
-    <marker id="a-pink" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#f472b6"/></marker>
-    <marker id="a-teal" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#2dd4bf"/></marker>
-    <marker id="a-yellow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#facc15"/></marker>
-    <marker id="a-blue" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#60a5fa"/></marker>
-    <marker id="a-sky" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#38bdf8"/></marker>
-    <marker id="a-amber" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#fbbf24"/></marker>
-    <marker id="a-green" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#34d399"/></marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1c3a28" flood-opacity="0.14"/>
+    </filter>
+    <marker id="ar" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L10,4 z" fill="#2f6b44"/>
+    </marker>
   </defs>
   <style>
-    text{font-family:'DejaVu Sans',Arial,sans-serif;fill:#e2e8f0}
-    .h1{font-size:32px;font-weight:bold;fill:#f8fafc}
-    .sub{font-size:16px;fill:#94a3b8}
-    .title{font-size:21px;font-weight:bold}
-    .title2{font-size:18px;font-weight:bold}
-    .line{font-size:15px;fill:#cbd5e1}
-    .small{font-size:13px;fill:#94a3b8}
-    .pill-t{font-size:14px;font-weight:bold}
-    .pill-l{font-size:12px;fill:#cbd5e1}
-    .arrow{fill:none;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
-    .box{stroke-width:2.5}
+    text{font-family:'DejaVu Sans',Arial,sans-serif;fill:#1c3a28}
+    .h1{font-size:30px;font-weight:bold;fill:#ffffff}
+    .h2{font-size:15px;fill:#cfe3d3}
+    .t1{font-size:19px;font-weight:bold;fill:#1c3a28}
+    .t2{font-size:17px;font-weight:bold;fill:#1c3a28}
+    .l{font-size:14px;fill:#4d6154}
+    .sm{font-size:13px;fill:#6b7d70}
+    .pt{font-size:13px;font-weight:bold;fill:#1f4d2e}
+    .pl{font-size:11.5px;fill:#4d6154}
+    .arrow{fill:none;stroke:#2f6b44;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    .card{fill:#ffffff;stroke:#dce5d8;stroke-width:1.5}
+    .ic{stroke:#ffffff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
   </style>
 
-  <rect width="1600" height="880" fill="#0b1220"/>
+  <!-- Fond crème -->
+  <rect width="1600" height="880" fill="#f7f5ec"/>
+
+  <!-- Bandeau d'en-tête -->
+  <rect width="1600" height="120" fill="#1f4d2e"/>
+  <rect y="116" width="1600" height="4" fill="#c98a1b"/>
+  <circle cx="392" cy="56" r="20" fill="#2f6b44"/>
+  <g transform="translate(392,56)" class="ic" stroke-width="2">
+    <path d="M0 9 V-2"/>
+    <path d="M0 2 C-6 2 -9 -2 -9 -7 C-3 -7 0 -3 0 2 Z"/>
+    <path d="M0 -2 C5 -2 9 -5 9 -10 C4 -10 0 -5 0 -2 Z"/>
+  </g>
   <text x="800" y="58" text-anchor="middle" class="h1">Agri AI — Pipeline MLOps complet</text>
-  <text x="800" y="92" text-anchor="middle" class="sub">Versionnement des données → Entraînement → API → Évaluation → CI/CD → Docker → Hugging Face → Monitoring</text>
+  <text x="800" y="90" text-anchor="middle" class="h2">Données → Entraînement → API → Évaluation → CI/CD → Docker → Déploiement → Monitoring</text>
+  <circle cx="1208" cy="56" r="20" fill="#2f6b44"/>
+  <g transform="translate(1208,56)" class="ic" stroke-width="2">
+    <path d="M0 9 V-2"/>
+    <path d="M0 2 C-6 2 -9 -2 -9 -7 C-3 -7 0 -3 0 2 Z"/>
+    <path d="M0 -2 C5 -2 9 -5 9 -10 C4 -10 0 -5 0 -2 Z"/>
+  </g>
 
-  <!-- ===== Ligne 1 ===== -->
+  <!-- ================= Ligne 1 ================= -->
   <!-- DVC -->
-  <rect class="box" x="40" y="130" width="200" height="170" rx="14" fill="#1e1b3a" stroke="#a78bfa"/>
-  <text x="140" y="170" text-anchor="middle" class="title" fill="#a78bfa">DVC</text>
-  <text x="140" y="205" text-anchor="middle" class="line">data/raw/</text>
-  <text x="140" y="229" text-anchor="middle" class="line">Crop_recommendation</text>
-  <text x="140" y="253" text-anchor="middle" class="line">.csv.dvc</text>
-  <text x="140" y="278" text-anchor="middle" class="line">dvc.yaml</text>
+  <rect class="card" x="40" y="150" width="200" height="175" rx="16" filter="url(#sh)"/>
+  <circle cx="82" cy="192" r="21" fill="#6b5ca5"/>
+  <g transform="translate(82,192)" class="ic">
+    <ellipse cx="0" cy="-7" rx="8.5" ry="3.8"/>
+    <path d="M-8.5 -7 V7 A8.5 3.8 0 0 0 8.5 7 V-7"/>
+    <path d="M-8.5 0 A8.5 3.8 0 0 0 8.5 0"/>
+  </g>
+  <text x="112" y="200" class="t1">DVC</text>
+  <text x="62" y="245" class="l">data/raw/</text>
+  <text x="62" y="269" class="l">Crop_recommendation</text>
+  <text x="62" y="293" class="l">.csv.dvc</text>
+  <text x="62" y="317" class="l">dvc.yaml</text>
 
-  <!-- 1. Entrainement -->
-  <rect class="box" x="290" y="130" width="270" height="170" rx="14" fill="#2a1a12" stroke="#fb923c"/>
-  <text x="425" y="170" text-anchor="middle" class="title" fill="#fb923c">1. Entraînement</text>
-  <text x="425" y="205" text-anchor="middle" class="line">Dataset • scikit-learn</text>
-  <text x="425" y="229" text-anchor="middle" class="line">Random Forest • Log. Reg.</text>
-  <text x="425" y="253" text-anchor="middle" class="line">Gradient Boosting</text>
-  <text x="425" y="278" text-anchor="middle" class="line">MLflow : runs + métriques</text>
+  <!-- 1. Entraînement -->
+  <rect class="card" x="290" y="150" width="270" height="175" rx="16" filter="url(#sh)"/>
+  <circle cx="332" cy="192" r="21" fill="#c97a16"/>
+  <g transform="translate(332,192)" class="ic">
+    <path d="M0 10 V-2"/>
+    <path d="M0 2 C-7 2 -10 -3 -10 -8 C-4 -8 0 -4 0 2 Z"/>
+    <path d="M0 -2 C6 -2 10 -6 10 -11 C4 -11 0 -6 0 -2 Z"/>
+  </g>
+  <text x="362" y="200" class="t1">1. Entraînement</text>
+  <text x="312" y="245" class="l">Dataset • scikit-learn</text>
+  <text x="312" y="269" class="l">Random Forest • Log. Reg.</text>
+  <text x="312" y="293" class="l">Gradient Boosting</text>
+  <text x="312" y="317" class="l">MLflow : runs + métriques</text>
 
   <!-- Model.pkl -->
-  <rect class="box" x="620" y="130" width="180" height="170" rx="14" fill="#2b1524" stroke="#f472b6"/>
-  <text x="710" y="170" text-anchor="middle" class="title" fill="#f472b6">Model.pkl</text>
-  <text x="710" y="205" text-anchor="middle" class="line">models/model.pkl</text>
-  <text x="710" y="229" text-anchor="middle" class="line">metrics.json</text>
-  <text x="710" y="253" text-anchor="middle" class="line">reference_data.csv</text>
+  <rect class="card" x="620" y="150" width="180" height="175" rx="16" filter="url(#sh)"/>
+  <circle cx="662" cy="192" r="21" fill="#a8552f"/>
+  <g transform="translate(662,192)" class="ic">
+    <path d="M0 -10 L9 -5 V6 L0 11 L-9 6 V-5 Z"/>
+    <path d="M-9 -5 L0 0 L9 -5 M0 0 V11"/>
+  </g>
+  <text x="692" y="200" class="t1">Model.pkl</text>
+  <text x="642" y="245" class="l">models/model.pkl</text>
+  <text x="642" y="269" class="l">metrics.json</text>
+  <text x="642" y="293" class="l">reference_data.csv</text>
 
   <!-- FastAPI -->
-  <rect class="box" x="860" y="130" width="270" height="170" rx="14" fill="#0f2728" stroke="#2dd4bf"/>
-  <text x="995" y="170" text-anchor="middle" class="title" fill="#2dd4bf">FastAPI</text>
-  <text x="995" y="205" text-anchor="middle" class="line">/predict • /predict/batch</text>
-  <text x="995" y="229" text-anchor="middle" class="line">/chat • /admin/train</text>
-  <text x="995" y="253" text-anchor="middle" class="line">/docs (Swagger) • /health</text>
-  <text x="995" y="278" text-anchor="middle" class="line">logs/predictions.csv</text>
+  <rect class="card" x="860" y="150" width="270" height="175" rx="16" filter="url(#sh)"/>
+  <circle cx="902" cy="192" r="21" fill="#1f8a70"/>
+  <g transform="translate(902,192)" class="ic">
+    <path d="M2 -11 L-7 1 H-1 L-2 11 L7 -1 H1 Z" fill="#ffffff" stroke="none"/>
+  </g>
+  <text x="932" y="200" class="t1">FastAPI</text>
+  <text x="882" y="245" class="l">/predict • /predict/batch</text>
+  <text x="882" y="269" class="l">/chat • /admin/train</text>
+  <text x="882" y="293" class="l">/docs (Swagger) • /health</text>
+  <text x="882" y="317" class="l">logs/predictions.csv</text>
 
-  <!-- 2. Code + Evidently -->
-  <rect class="box" x="1190" y="130" width="340" height="170" rx="14" fill="#2a2410" stroke="#facc15"/>
-  <text x="1360" y="170" text-anchor="middle" class="title" fill="#facc15">2. Code + Evidently AI</text>
-  <text x="1360" y="205" text-anchor="middle" class="line">Tests pytest • src/monitor.py</text>
-  <text x="1360" y="229" text-anchor="middle" class="line">Rapport Data Drift :</text>
-  <text x="1360" y="253" text-anchor="middle" class="line">logs/predictions.csv</text>
-  <text x="1360" y="278" text-anchor="middle" class="line">vs reference_data.csv</text>
+  <!-- 2. Code + Evidently AI -->
+  <rect class="card" x="1190" y="150" width="340" height="175" rx="16" filter="url(#sh)"/>
+  <circle cx="1232" cy="192" r="21" fill="#5c8a1e"/>
+  <g transform="translate(1232,192)" class="ic">
+    <path d="M0 -11 L9 -7 V0 C9 6 5 9.5 0 11.5 C-5 9.5 -9 6 -9 0 V-7 Z"/>
+    <path d="M-4 0 L-1 3.5 L5 -3"/>
+  </g>
+  <text x="1262" y="200" class="t1">2. Code + Evidently AI</text>
+  <text x="1212" y="245" class="l">Tests pytest • src/monitor.py</text>
+  <text x="1212" y="269" class="l">Rapport Data Drift :</text>
+  <text x="1212" y="293" class="l">logs/predictions.csv vs</text>
+  <text x="1212" y="317" class="l">reference_data.csv</text>
 
-  <!-- Fleches ligne 1 -->
-  <path class="arrow" stroke="#a78bfa" marker-end="url(#a-purple)" d="M240 215H290"/>
-  <path class="arrow" stroke="#fb923c" marker-end="url(#a-orange)" d="M560 215H620"/>
-  <path class="arrow" stroke="#f472b6" marker-end="url(#a-pink)" d="M800 215H860"/>
-  <path class="arrow" stroke="#2dd4bf" marker-end="url(#a-teal)" d="M1130 215H1190"/>
+  <!-- Flèches ligne 1 -->
+  <path class="arrow" marker-end="url(#ar)" d="M240 237H290"/>
+  <path class="arrow" marker-end="url(#ar)" d="M560 237H620"/>
+  <path class="arrow" marker-end="url(#ar)" d="M800 237H860"/>
+  <path class="arrow" marker-end="url(#ar)" d="M1130 237H1190"/>
 
-  <!-- ===== Ligne 2 ===== -->
+  <!-- ================= Ligne 2 ================= -->
   <!-- 3. CI/CD -->
-  <rect class="box" x="40" y="460" width="300" height="190" rx="14" fill="#13213a" stroke="#60a5fa"/>
-  <text x="190" y="502" text-anchor="middle" class="title2" fill="#60a5fa">3. CI/CD — GitHub Actions</text>
-  <text x="190" y="538" text-anchor="middle" class="line">.github/workflows/ci.yml</text>
-  <text x="190" y="563" text-anchor="middle" class="line">job test (pytest, 45 tests)</text>
-  <text x="190" y="588" text-anchor="middle" class="line">job build (Docker)</text>
-  <text x="190" y="613" text-anchor="middle" class="line">job deploy (Hugging Face)</text>
+  <rect class="card" x="40" y="470" width="300" height="190" rx="16" filter="url(#sh)"/>
+  <circle cx="82" cy="512" r="21" fill="#2f6db5"/>
+  <g transform="translate(82,512)" class="ic">
+    <circle r="10"/>
+    <path d="M-3 -5 L5 0 L-3 5 Z" fill="#ffffff" stroke="none"/>
+  </g>
+  <text x="112" y="519" class="t2">3. CI/CD GitHub Actions</text>
+  <text x="62" y="568" class="l">.github/workflows/ci.yml</text>
+  <text x="62" y="593" class="l">job test (pytest, 45 tests)</text>
+  <text x="62" y="618" class="l">job build (image Docker)</text>
+  <text x="62" y="643" class="l">job deploy (Render)</text>
 
   <!-- 4. Build Docker -->
-  <rect class="box" x="390" y="460" width="300" height="190" rx="14" fill="#0f2333" stroke="#38bdf8"/>
-  <text x="540" y="502" text-anchor="middle" class="title2" fill="#38bdf8">4. Build — Docker</text>
-  <text x="540" y="538" text-anchor="middle" class="line">python:3.11-slim</text>
-  <text x="540" y="563" text-anchor="middle" class="line">requirements-prod.txt</text>
-  <text x="540" y="588" text-anchor="middle" class="line">non-root • port 7860</text>
-  <text x="540" y="613" text-anchor="middle" class="line">HEALTHCHECK /health</text>
+  <rect class="card" x="390" y="470" width="300" height="190" rx="16" filter="url(#sh)"/>
+  <circle cx="432" cy="512" r="21" fill="#1f7fa8"/>
+  <g transform="translate(432,512)" class="ic">
+    <rect x="-11" y="-7" width="9" height="6" rx="1.5"/>
+    <rect x="-1" y="-7" width="9" height="6" rx="1.5"/>
+    <rect x="-11" y="1" width="9" height="6" rx="1.5"/>
+    <rect x="-1" y="1" width="9" height="6" rx="1.5"/>
+  </g>
+  <text x="462" y="519" class="t2">4. Build Docker</text>
+  <text x="412" y="568" class="l">python:3.11-slim</text>
+  <text x="412" y="593" class="l">requirements-prod.txt</text>
+  <text x="412" y="618" class="l">non-root • port ${PORT}</text>
+  <text x="412" y="643" class="l">HEALTHCHECK /health</text>
 
-  <!-- 5. Deploy Hugging Face -->
-  <rect class="box" x="740" y="460" width="300" height="190" rx="14" fill="#2b210d" stroke="#fbbf24"/>
-  <text x="890" y="502" text-anchor="middle" class="title2" fill="#fbbf24">5. Deploy — Hugging Face</text>
-  <text x="890" y="538" text-anchor="middle" class="line">Space Docker (SDK docker)</text>
-  <text x="890" y="563" text-anchor="middle" class="line">push de la branche main</text>
-  <text x="890" y="588" text-anchor="middle" class="line">image construite par le Space</text>
-  <text x="890" y="613" text-anchor="middle" class="line">URL publique .hf.space</text>
+  <!-- 5. Deploy Render -->
+  <rect class="card" x="740" y="470" width="300" height="190" rx="16" filter="url(#sh)"/>
+  <circle cx="782" cy="512" r="21" fill="#7a4fa3"/>
+  <g transform="translate(782,512)" class="ic">
+    <path d="M-6 7 H6 A4.5 4.5 0 0 0 6.5 -2 A7 7 0 0 0 -6.5 -3.5 A5.25 5.25 0 0 0 -6 7 Z"/>
+    <path d="M0 5 V-3 M-3 -1 L0 -4 L3 -1"/>
+  </g>
+  <text x="812" y="519" class="t2">5. Deploy Render</text>
+  <text x="762" y="568" class="l">Web Service (Dockerfile)</text>
+  <text x="762" y="593" class="l">auto-deploy sur push main</text>
+  <text x="762" y="618" class="l">Deploy Hook (secret GitHub)</text>
+  <text x="762" y="643" class="l">URL publique .onrender.com</text>
 
   <!-- 6. Monitoring -->
-  <rect class="box" x="1090" y="460" width="440" height="190" rx="14" fill="#0f2a22" stroke="#34d399"/>
-  <text x="1310" y="502" text-anchor="middle" class="title2" fill="#34d399">6. Monitoring</text>
-  <rect x="1105" y="528" width="128" height="102" rx="10" fill="#12352b" stroke="#34d399" stroke-width="1.5"/>
-  <text x="1169" y="558" text-anchor="middle" class="pill-t" fill="#34d399">Modèle</text>
-  <text x="1169" y="584" text-anchor="middle" class="pill-l">métriques</text>
-  <text x="1169" y="603" text-anchor="middle" class="pill-l">confiance</text>
-  <text x="1169" y="622" text-anchor="middle" class="pill-l">top3</text>
-  <rect x="1246" y="528" width="128" height="102" rx="10" fill="#12352b" stroke="#34d399" stroke-width="1.5"/>
-  <text x="1310" y="558" text-anchor="middle" class="pill-t" fill="#34d399">Data Drift</text>
-  <text x="1310" y="584" text-anchor="middle" class="pill-l">Evidently</text>
-  <text x="1310" y="603" text-anchor="middle" class="pill-l">/monitoring</text>
-  <text x="1310" y="622" text-anchor="middle" class="pill-l">/report</text>
-  <rect x="1387" y="528" width="128" height="102" rx="10" fill="#12352b" stroke="#34d399" stroke-width="1.5"/>
-  <text x="1451" y="558" text-anchor="middle" class="pill-t" fill="#34d399">Infra</text>
-  <text x="1451" y="584" text-anchor="middle" class="pill-l">/health</text>
-  <text x="1451" y="603" text-anchor="middle" class="pill-l">latence</text>
-  <text x="1451" y="622" text-anchor="middle" class="pill-l">uptime</text>
+  <rect class="card" x="1090" y="470" width="440" height="190" rx="16" filter="url(#sh)"/>
+  <circle cx="1132" cy="512" r="21" fill="#2e7d54"/>
+  <g transform="translate(1132,512)" class="ic">
+    <rect x="-9" y="-1" width="4.5" height="9" rx="1.2" fill="#ffffff" stroke="none"/>
+    <rect x="-2.25" y="-6" width="4.5" height="14" rx="1.2" fill="#ffffff" stroke="none"/>
+    <rect x="4.5" y="-11" width="4.5" height="19" rx="1.2" fill="#ffffff" stroke="none"/>
+  </g>
+  <text x="1162" y="519" class="t2">6. Monitoring</text>
+  <rect x="1105" y="530" width="128" height="112" rx="10" fill="#eef5ea" stroke="#cfe0cf" stroke-width="1.5"/>
+  <text x="1169" y="558" text-anchor="middle" class="pt">Modèle</text>
+  <text x="1169" y="586" text-anchor="middle" class="pl">métriques</text>
+  <text x="1169" y="606" text-anchor="middle" class="pl">confiance</text>
+  <text x="1169" y="626" text-anchor="middle" class="pl">top3</text>
+  <rect x="1246" y="530" width="128" height="112" rx="10" fill="#eef5ea" stroke="#cfe0cf" stroke-width="1.5"/>
+  <text x="1310" y="558" text-anchor="middle" class="pt">Data Drift</text>
+  <text x="1310" y="586" text-anchor="middle" class="pl">Evidently</text>
+  <text x="1310" y="606" text-anchor="middle" class="pl">/monitoring</text>
+  <text x="1310" y="626" text-anchor="middle" class="pl">/report</text>
+  <rect x="1387" y="530" width="128" height="112" rx="10" fill="#eef5ea" stroke="#cfe0cf" stroke-width="1.5"/>
+  <text x="1451" y="558" text-anchor="middle" class="pt">Infra</text>
+  <text x="1451" y="586" text-anchor="middle" class="pl">/health</text>
+  <text x="1451" y="606" text-anchor="middle" class="pl">latence</text>
+  <text x="1451" y="626" text-anchor="middle" class="pl">uptime</text>
 
-  <!-- Fleches ligne 2 -->
-  <path class="arrow" stroke="#60a5fa" marker-end="url(#a-blue)" d="M340 555H390"/>
-  <path class="arrow" stroke="#38bdf8" marker-end="url(#a-sky)" d="M690 555H740"/>
-  <path class="arrow" stroke="#fbbf24" marker-end="url(#a-amber)" d="M1040 555H1090"/>
+  <!-- Flèches ligne 2 -->
+  <path class="arrow" marker-end="url(#ar)" d="M340 565H390"/>
+  <path class="arrow" marker-end="url(#ar)" d="M690 565H740"/>
+  <path class="arrow" marker-end="url(#ar)" d="M1040 565H1090"/>
 
-  <!-- Ligne 1 -> Ligne 2 : Evidently/Code vers CI/CD -->
-  <path class="arrow" stroke="#facc15" marker-end="url(#a-yellow)" d="M1360 300V385H190V460"/>
-  <rect x="620" y="367" width="300" height="34" rx="8" fill="#0b1220"/>
-  <text x="770" y="390" text-anchor="middle" class="small" fill="#facc15">tests verts → git push sur main</text>
+  <!-- Ligne 1 -> Ligne 2 -->
+  <path class="arrow" marker-end="url(#ar)" d="M1360 325V400H190V470"/>
+  <rect x="620" y="382" width="300" height="34" rx="8" fill="#f7f5ec"/>
+  <text x="770" y="405" text-anchor="middle" class="sm" style="fill:#2f6b44">tests verts → git push sur main</text>
 
-  <!-- Feedback Monitoring -> Entrainement -->
-  <path class="arrow" stroke="#34d399" marker-end="url(#a-green)" d="M1310 650V760H20V110H425V130"/>
-  <rect x="620" y="743" width="500" height="34" rx="8" fill="#0b1220"/>
-  <text x="870" y="766" text-anchor="middle" class="small" fill="#34d399">feedback : réentraînement (/admin/train), réglage des seuils</text>
+  <!-- Feedback Monitoring -> Entraînement -->
+  <path class="arrow" marker-end="url(#ar)" d="M1310 660V765H20V130H425V150"/>
+  <rect x="620" y="748" width="500" height="34" rx="8" fill="#f7f5ec"/>
+  <text x="870" y="771" text-anchor="middle" class="sm" style="fill:#2f6b44">feedback : réentraînement (/admin/train), réglage des seuils</text>
 
-  <!-- Pied -->
-  <text x="800" y="830" text-anchor="middle" class="small">Agri AI — API de recommandation de culture • github.com/Evil-Ghoster/agri-ai</text>
-  <text x="800" y="854" text-anchor="middle" class="small">Entrée : 7 variables du sol et du climat (N, P, K, température, humidité, pH, pluie) → Sortie : culture recommandée + confiance</text>
+  <!-- Pied de page -->
+  <text x="800" y="830" text-anchor="middle" class="sm">Agri AI — API de recommandation de culture • github.com/Evil-Ghoster/agri-ai • agri-ai-vyu1.onrender.com</text>
+  <text x="800" y="855" text-anchor="middle" class="sm">Entrée : 7 variables du sol et du climat (N, P, K, température, humidité, pH, pluie) → Sortie : culture recommandée + confiance</text>
 </svg>
