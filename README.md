@@ -198,6 +198,12 @@ Mesures en place :
 
 ## Déploiement en production
 
+L'image Docker n'installe que `requirements-prod.txt` (runtime de l'API :
+pandas, scikit-learn, joblib, fastapi, uvicorn, pydantic). Les dépendances de
+développement/entraînement (mlflow, dvc, evidently, pytest) restent dans
+`requirements.txt` : l'image est ainsi nettement plus légère et plus rapide à
+construire.
+
 ```bash
 # Avec plusieurs workers (le verrou d'entraînement et le limiteur de débit
 # sont par processus : voir la note ci-dessous)
@@ -208,6 +214,23 @@ docker build -t agri-ai .
 docker run --rm -p 7860:7860 -e AGRI_ADMIN_API_KEY="votre-cle-secrete" agri-ai
 ```
 
+Le dataset n'est **pas** embarqué dans l'image. Pour utiliser
+`POST /admin/train` dans le conteneur, montez le répertoire des données en
+écriture :
+
+```bash
+docker run --rm -p 7860:7860 \
+  -e AGRI_ADMIN_API_KEY="votre-cle-secrete" \
+  -v "$PWD/data:/app/data" \
+  -v "$PWD/models:/app/models" \
+  agri-ai
+```
+
+La génération du rapport de dérive (`python -m src.monitor`) nécessite
+`evidently` : exécutez-la avec l'environnement complet (`requirements.txt`),
+par exemple en tâche planifiée hors du conteneur d'API, puis servez le
+rapport via `GET /monitoring/report`.
+
 Bonnes pratiques :
 
 - derrière un reverse proxy (nginx, Traefik…) : terminaison TLS côté proxy
@@ -216,9 +239,13 @@ Bonnes pratiques :
 - la clé `AGRI_ADMIN_API_KEY` doit venir d'un secret manager ou d'un
   fichier `.env` non versionné (`.env` est ignoré par Git) ;
 - multi-workers : les prédictions et le chargement du modèle sont sûrs dans
-  chaque worker ; en revanche le verrou d'entraînement et le limiteur de
-  débit sont **par processus**. Pour plusieurs workers, prévoyez soit un
-  worker dédié à l'admin, soit un verrou partagé (Redis, BD) ;
+  chaque worker ; en revanche le verrou d'entraînement, le limiteur de débit
+  et les compteurs de `/health` sont **par processus**. Pour plusieurs
+  workers, prévoyez soit un worker dédié à l'admin, soit un verrou partagé
+  (Redis, BD) et une métrique agrégée côté supervision ;
+- persistance : `logs/predictions.csv` (journal des prédictions) et
+  `models/` vivent dans le conteneur ; montez des volumes si vous voulez
+  conserver ces données entre redéploiements ;
 - supervision : `/health` (requêtes, latence moyenne, uptime) et
   `GET /monitoring/report` pour la dérive ; le conteneur Docker a un
   `HEALTHCHECK` sur `/health`.

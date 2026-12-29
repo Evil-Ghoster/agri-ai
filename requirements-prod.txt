@@ -1,0 +1,11 @@
+# Dépendances runtime de l'API uniquement (image de production).
+# mlflow (suivi d'expériences) est optionnel dans src/train.py, dvc et
+# evidently ne servent qu'aux scripts de data/monitoring : voir
+# requirements.txt pour l'environnement de développement complet.
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0
+
+fastapi==0.146.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.1
