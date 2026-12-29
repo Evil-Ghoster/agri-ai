@@ -257,6 +257,9 @@ docker build -t agri-ai .
 docker run --rm -p 7860:7860 agri-ai
 ```
 
-Le workflow GitHub Actions exécute les tests, construit l'image et peut publier
-sur Hugging Face Spaces avec `HF_TOKEN` et les variables `HF_USERNAME`,
-`HF_SPACE`.
+Le workflow GitHub Actions exécute les tests, construit l'image puis déclenche
+le déploiement Render à chaque push sur `main`, via le secret
+`RENDER_DEPLOY_HOOK` (URL du Deploy Hook du service Render).
+
+Le `Dockerfile` écoute sur le port de la variable `PORT` (défaut `7860`), ce qui
+convient à Render comme à un lancement local.
