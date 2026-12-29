@@ -16,6 +16,30 @@ Gradient Boosting est exporté puis servi par FastAPI.
 
 ![Pipeline](docs/pipeline.svg)
 
+## Démo en ligne
+
+L'API est déployée sur Render : <https://agri-ai-vyu1.onrender.com>
+
+- Documentation Swagger : <https://agri-ai-vyu1.onrender.com/docs>
+- État du service : <https://agri-ai-vyu1.onrender.com/health>
+
+```bash
+curl -X POST https://agri-ai-vyu1.onrender.com/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"N":90,"P":42,"K":43,"temperature":20.9,"humidity":82,"ph":6.5,"rainfall":202.9}'
+```
+
+Réponse :
+
+```json
+{"recommended_crop":"rice","confidence":1.0,"top3":[{"crop":"rice","probability":1.0}]}
+```
+
+Le plan gratuit Render se met en veille après 15 minutes sans trafic : la
+première requête suivante peut prendre jusqu'à une minute. Les routes
+`/predict`, `/predict/batch`, `/chat` et `/health` fonctionnent en ligne ;
+`/admin/train` reste désactivé, car le dataset n'est pas dans l'image Docker.
+
 ## Installation
 
 ```bash
